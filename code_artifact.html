@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รสรื่น - Rosruen Modern Thai Cuisine</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Serif Thai -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for premium icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Noto Serif Thai', 'serif'],
+                    },
+                    colors: {
+                        gold: {
+                            50: '#fdfbf7',
+                            100: '#fbf7ed',
+                            200: '#f4e9cf',
+                            300: '#eddca1',
+                            400: '#e0c153',
+                            500: '#d4a325', // Main elegant gold
+                            600: '#be8c1d',
+                            700: '#9e6f18',
+                            800: '#7e5314',
+                            900: '#5c3b0f',
+                        },
+                        forest: {
+                            900: '#0b1b14', // Deep premium green background
+                            800: '#122b20',
+                            700: '#1d3e30',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Serif Thai', sans-serif;
+            background-color: #0b1b14;
+            color: #fcfbf7;
+        }
+        /* Glassmorphism utility */
+        .glass-panel {
+            background: rgba(18, 43, 32, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 163, 37, 0.15);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #fbf7ed 30%, #d4a325 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 left-0 w-full z-50 glass-panel border-b border-gold-500/10 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl sm:text-3xl font-serif font-bold tracking-widest text-gold-500">รสรื่น</span>
+                    <span class="hidden sm:inline-block h-6 w-[1px] bg-gold-500/30"></span>
+                    <span class="hidden sm:inline-block text-xs uppercase tracking-[0.2em] text-stone-300">ROSRUEN</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#hero" class="text-sm tracking-widest hover:text-gold-400 transition-colors uppercase">หน้าแรก</a>
+                    <a href="#about" class="text-sm tracking-widest hover:text-gold-400 transition-colors uppercase">เกี่ยวกับเรา</a>
+                    <a href="#menus" class="text-sm tracking-widest text-gold-400 hover:text-gold-300 transition-colors uppercase font-semibold">3 เมนูพิเศษ</a>
+                    <a href="#reserve" class="text-sm tracking-widest hover:text-gold-400 transition-colors uppercase">จองโต๊ะ</a>
+                </div>
+
+                <div class="hidden md:block">
+                    <a href="#reserve" class="bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-forest-900 font-bold px-6 py-2.5 rounded-full text-sm transition-all duration-300 transform hover:scale-105 shadow-lg shadow-gold-500/20">
+                        สำรองที่นั่ง
+                    </a>
+                </div>
+
+                <!-- Mobile Hamburger Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gold-500 hover:text-gold-400 focus:outline-none p-2" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden glass-panel border-t border-gold-500/10 py-4 px-6 animate-fade-in">
+            <div class="flex flex-col space-y-4">
+                <a href="#hero" class="text-sm tracking-widest text-stone-200 hover:text-gold-400 transition-colors">หน้าแรก</a>
+                <a href="#about" class="text-sm tracking-widest text-stone-200 hover:text-gold-400 transition-colors">เกี่ยวกับเรา</a>
+                <a href="#menus" class="text-sm tracking-widest text-gold-400 font-semibold hover:text-gold-300 transition-colors">3 เมนูพิเศษ</a>
+                <a href="#reserve" class="text-sm tracking-widest text-stone-200 hover:text-gold-400 transition-colors">จองโต๊ะ</a>
+                <a href="#reserve" class="bg-gold-500 hover:bg-gold-400 text-forest-900 text-center font-bold py-3 rounded-lg text-sm transition-colors block">
+                    สำรองที่นั่ง
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="hero" class="relative min-h-screen flex items-center justify-center pt-24 pb-12 overflow-hidden">
+        <!-- Background Overlay / Decorative Lights -->
+        <div class="absolute inset-0 z-0 bg-cover bg-center opacity-25" style="background-image: url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=1600');"></div>
+        <div class="absolute inset-0 z-0 bg-gradient-to-b from-forest-900/60 via-forest-900/90 to-forest-900"></div>
+        
+        <!-- Glowing Ambient Lights -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-gold-600/10 blur-[100px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full bg-gold-500/5 blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Hero Left Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <span class="inline-block px-4 py-1.5 rounded-full glass-panel text-gold-400 text-xs tracking-[0.25em] font-semibold uppercase animate-pulse">
+                        <i class="fa-solid fa-star mr-2"></i> สัมผัสรสชาติอันรื่นรมย์
+                    </span>
+                    <h1 class="text-4xl sm:text-5xl lg:text-7xl font-serif font-bold leading-tight">
+                        ศิลปะแห่งรสชาติ <br>
+                        <span class="text-gradient">ความเป็นไทยระดับพรีเมียม</span>
+                    </h1>
+                    <p class="text-stone-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed font-light">
+                        ที่ <span class="text-gold-400 font-semibold">"รสรื่น"</span> เราคัดสรรวัตถุดิบชั้นเลิศจากท้องถิ่นไทย ผสานเข้ากับนวัตกรรมการทำอาหารสมัยใหม่ เพื่อเนรมิตประสบการณ์มื้ออาหารอันล้ำค่าและประทับใจไม่รู้ลืม
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                        <a href="#menus" class="w-full sm:w-auto text-center bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-forest-900 font-bold px-8 py-4 rounded-full transition-all duration-300 transform hover:scale-105 shadow-xl shadow-gold-600/20">
+                            สำรวจ 3 เมนูซิกเนเจอร์ <i class="fa-solid fa-arrow-down ml-2"></i>
+                        </a>
+                        <a href="#reserve" class="w-full sm:w-auto text-center border border-gold-500/50 hover:border-gold-400 text-gold-400 hover:text-gold-300 font-semibold px-8 py-4 rounded-full glass-panel transition-all duration-300">
+                            จองโต๊ะดินเนอร์
+                        </a>
+                    </div>
+
+                    <!-- Trust Stats -->
+                    <div class="grid grid-cols-3 gap-6 pt-10 border-t border-gold-500/10 max-w-md mx-auto lg:mx-0">
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-serif font-bold text-gold-400">100%</p>
+                            <p class="text-xs text-stone-400">วัตถุดิบออร์แกนิก</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-serif font-bold text-gold-400">3</p>
+                            <p class="text-xs text-stone-400">สุดยอดเมนูพิเศษ</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-serif font-bold text-gold-400">4.9★</p>
+                            <p class="text-xs text-stone-400">รีวิวจากผู้ใช้บริการ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Right: Dynamic Visual Block -->
+                <div class="lg:col-span-5 relative flex justify-center items-center mt-8 lg:mt-0">
+                    <div class="relative w-72 h-72 sm:w-96 sm:h-96 rounded-full p-2 border-2 border-dashed border-gold-500/30 animate-[spin_60s_linear_infinite]">
+                        <!-- Rotating gold accent -->
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-4 h-4 bg-gold-400 rounded-full shadow-lg shadow-gold-500/50"></div>
+                    </div>
+                    <!-- Central Floating Image (Featured Dish Placeholder) -->
+                    <div class="absolute w-64 h-64 sm:w-80 sm:h-80 rounded-full overflow-hidden shadow-2xl border-4 border-gold-500/20 transform hover:scale-105 transition-transform duration-500">
+                        <img src="https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?auto=format&fit=crop&q=80&w=800" 
+                             alt="Premium Thai Dish" 
+                             class="w-full h-full object-cover"
+                             onerror="this.src='https://placehold.co/800x800/122b20/d4a325?text=Rosruen+Signature'">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Chef's Philosophy Section -->
+    <section id="about" class="py-24 bg-forest-800 relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-forest-900/40 to-forest-900/90 pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="relative space-y-6 order-2 lg:order-1">
+                    <div class="grid grid-cols-2 gap-4">
+                        <img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&q=80&w=600" 
+                             alt="Chef craft" 
+                             class="rounded-2xl shadow-xl w-full h-64 object-cover border border-gold-500/10 transform hover:scale-102 transition-all"
+                             onerror="this.src='https://placehold.co/600x600/122b20/d4a325?text=Chef+Craft'">
+                        <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&q=80&w=600" 
+                             alt="Ambience" 
+                             class="rounded-2xl shadow-xl mt-8 w-full h-64 object-cover border border-gold-500/10 transform hover:scale-102 transition-all"
+                             onerror="this.src='https://placehold.co/600x600/122b20/d4a325?text=Ambience'">
+                    </div>
+                </div>
+
+                <div class="space-y-6 order-1 lg:order-2">
+                    <span class="text-gold-500 font-semibold tracking-widest text-sm uppercase block">ปรัชญาความอร่อยของเรา</span>
+                    <h2 class="text-3xl sm:text-4xl font-serif font-bold text-white leading-tight">ปรุงแต่งอย่างวิจิตร <br> เพื่อมอบรสสัมผัสที่ดีที่สุด</h2>
+                    <p class="text-stone-300 leading-relaxed font-light">
+                        เชฟใหญ่ของเรามุ่งมั่นที่จะรักษาเอกลักษณ์และหัวใจหลักของอาหารไทยดั้งเดิมไว้ ในขณะเดียวกันก็นำเสนอผ่านเทคนิคสมัยใหม่และความคิดสร้างสรรค์ที่ไม่มีขีดจำกัด การเดินทางของรสชาติที่ "รสรื่น" จะทำให้คุณได้สัมผัส 3 เมนูหลักที่เป็นสุดยอดผลงานศิลปะแห่งปี
+                    </p>
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-start gap-4">
+                            <span class="w-10 h-10 rounded-full bg-gold-500/10 flex items-center justify-center text-gold-400 flex-shrink-0">
+                                <i class="fa-solid fa-leaf"></i>
+                            </span>
+                            <div>
+                                <h4 class="font-serif font-bold text-stone-100 text-lg">ความสดใหม่ที่ยั่งยืน</h4>
+                                <p class="text-stone-400 text-sm">คัดสรรวัตถุดิบสดใหม่วันต่อวัน ส่งตรงจากฟาร์มออร์แกนิกท้องถิ่น</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <span class="w-10 h-10 rounded-full bg-gold-500/10 flex items-center justify-center text-gold-400 flex-shrink-0">
+                                <i class="fa-solid fa-award"></i>
+                            </span>
+                            <div>
+                                <h4 class="font-serif font-bold text-stone-100 text-lg">ความประณีตระดับสากล</h4>
+                                <p class="text-stone-400 text-sm">การจัดตกแต่งจานและการควบคุมอุณหภูมิความสุกอย่างแม่นยำทุกขั้นตอน</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The 3 Signature Menus Section -->
+    <section id="menus" class="py-24 relative bg-forest-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="inline-block text-gold-500 font-semibold tracking-widest text-sm uppercase">THE TRILOGY OF FLAVORS</span>
+                <h2 class="text-3xl sm:text-5xl font-serif font-bold text-white leading-tight">3 เมนูพิเศษที่ไม่ควรพลาด</h2>
+                <div class="w-24 h-1 bg-gold-500 mx-auto rounded-full"></div>
+                <p class="text-stone-300 font-light text-sm sm:text-base">
+                    เราภูมิใจนำเสนอ 3 เมนูซิกเนเจอร์ที่ได้รับการคิดค้นขึ้นมาโดยเฉพาะ แต่ละจานเป็นตัวแทนของเสน่ห์อาหารไทยภาคกลาง ใต้ และของหวานรสเลิศ
+                </p>
+            </div>
+
+            <!-- Menus Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Menu Card 1: แกงมัสมั่นขาแกะอินเตอร์ -->
+                <div class="glass-panel rounded-2xl overflow-hidden group hover:border-gold-500/40 transition-all duration-500 flex flex-col h-full shadow-lg">
+                    <!-- Image Area -->
+                    <div class="relative overflow-hidden h-64">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors duration-300 z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=800" 
+                             alt="แกงมัสมั่นขาแกะอินเตอร์" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                             onerror="this.src='https://placehold.co/800x600/122b20/d4a325?text=Lamb+Massaman'">
+                        <span class="absolute top-4 right-4 bg-forest-900/90 text-gold-400 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider border border-gold-500/30 z-20">
+                            เมนูแนะนำยอดฮิต
+                        </span>
+                    </div>
+                    <!-- Content Area -->
+                    <div class="p-6 sm:p-8 flex flex-col flex-grow justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-serif font-bold text-xl text-stone-100 group-hover:text-gold-400 transition-colors">แกงมัสมั่นขาแกะออสเตรเลีย</h3>
+                                <span class="text-gold-400 font-serif font-bold text-lg ml-2">฿690</span>
+                            </div>
+                            <p class="text-stone-400 text-sm leading-relaxed font-light line-clamp-3">
+                                ขาแกะพรีเมียมตุ๋นนานกว่า 24 ชั่วโมงจนเนื้อนุ่มแทบละลายในปาก ราดด้วยซอสมัสมั่นเข้มข้น หอมกลิ่นเครื่องเทศที่คั่วเองสูตรเฉพาะ เพิ่มความกลมกล่อมด้วยเม็ดมะม่วงหิมพานต์และส้มซ่าคัดเกรด
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-gold-500/10 flex justify-between items-center">
+                            <span class="text-xs text-stone-400"><i class="fa-solid fa-clock mr-1.5"></i> ใช้เวลาเตรียม 25 นาที</span>
+                            <button onclick="openMenuModal(1)" class="text-gold-500 hover:text-gold-400 text-sm font-semibold flex items-center gap-1.5 group-hover:translate-x-1 transition-transform">
+                                ดูรายละเอียดเมนู <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menu Card 2: ผัดไทยล็อบสเตอร์ซอสทรัฟเฟิล -->
+                <div class="glass-panel rounded-2xl overflow-hidden group hover:border-gold-500/40 transition-all duration-500 flex flex-col h-full shadow-lg">
+                    <!-- Image Area -->
+                    <div class="relative overflow-hidden h-64">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors duration-300 z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&q=80&w=800" 
+                             alt="ผัดไทยล็อบสเตอร์ซอสทรัฟเฟิล" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                             onerror="this.src='https://placehold.co/800x600/122b20/d4a325?text=Lobster+Pad+Thai'">
+                        <span class="absolute top-4 right-4 bg-forest-900/90 text-gold-400 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider border border-gold-500/30 z-20">
+                            ไฮไลต์หรูหรา
+                        </span>
+                    </div>
+                    <!-- Content Area -->
+                    <div class="p-6 sm:p-8 flex flex-col flex-grow justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-serif font-bold text-xl text-stone-100 group-hover:text-gold-400 transition-colors">ผัดไทยล็อบสเตอร์ทรัฟเฟิล</h3>
+                                <span class="text-gold-400 font-serif font-bold text-lg ml-2">฿1,250</span>
+                            </div>
+                            <p class="text-stone-400 text-sm leading-relaxed font-light line-clamp-3">
+                                ยกระดับเมนูสตรีทฟู้ดสู่ความหรูหราขั้นสุดด้วยล็อบสเตอร์สดส่งตรงจากมหาสมุทรแคนาดา นำมาผัดกับเส้นจันท์เหนียวนุ่มคลุกเคล้าซอสมะขามสูตรต้นตำรับ และเพิ่มมิติตระการตาด้วยกลิ่นหอมหรูจากซอสทรัฟเฟิลดำแท้
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-gold-500/10 flex justify-between items-center">
+                            <span class="text-xs text-stone-400"><i class="fa-solid fa-clock mr-1.5"></i> ใช้เวลาเตรียม 20 นาที</span>
+                            <button onclick="openMenuModal(2)" class="text-gold-500 hover:text-gold-400 text-sm font-semibold flex items-center gap-1.5 group-hover:translate-x-1 transition-transform">
+                                ดูรายละเอียดเมนู <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Menu Card 3: บัวลอยโฮมเมดไอศกรีมกะทิสด -->
+                <div class="glass-panel rounded-2xl overflow-hidden group hover:border-gold-500/40 transition-all duration-500 flex flex-col h-full shadow-lg">
+                    <!-- Image Area -->
+                    <div class="relative overflow-hidden h-64">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors duration-300 z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&q=80&w=800" 
+                             alt="บัวลอยโฮมเมดไอศกรีมกะทิสด" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                             onerror="this.src='https://placehold.co/800x600/122b20/d4a325?text=Bua+Loy+Gelato'">
+                        <span class="absolute top-4 right-4 bg-forest-900/90 text-gold-400 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider border border-gold-500/30 z-20">
+                            หวานละมุน
+                        </span>
+                    </div>
+                    <!-- Content Area -->
+                    <div class="p-6 sm:p-8 flex flex-col flex-grow justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-serif font-bold text-xl text-stone-100 group-hover:text-gold-400 transition-colors">บัวลอยกะทิสดกริลโฮมเมด</h3>
+                                <span class="text-gold-400 font-serif font-bold text-lg ml-2">฿280</span>
+                            </div>
+                            <p class="text-stone-400 text-sm leading-relaxed font-light line-clamp-3">
+                                ของหวานระดับตำนานที่ถูกนำเสนอในมิติใหม่ บัวลอยหลากสีสันสอดไส้มะพร้าวอ่อนย่างหอม เสิร์ฟคู่กับไอศกรีมโฮมเมดรสกะทิสดอบควันเทียนเนื้อเนียนนุ่ม ราดด้วยซอสกะทิเค็มมันอุ่นๆ ตัดรสได้เป็นอย่างดี
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-gold-500/10 flex justify-between items-center">
+                            <span class="text-xs text-stone-400"><i class="fa-solid fa-clock mr-1.5"></i> ใช้เวลาเตรียม 15 นาที</span>
+                            <button onclick="openMenuModal(3)" class="text-gold-500 hover:text-gold-400 text-sm font-semibold flex items-center gap-1.5 group-hover:translate-x-1 transition-transform">
+                                ดูรายละเอียดเมนู <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section id="reserve" class="py-24 bg-forest-800 relative">
+        <div class="absolute inset-0 bg-cover bg-center opacity-10" style="background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=1200');"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-forest-900/60 to-forest-900 relative z-0"></div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="glass-panel rounded-3xl p-8 sm:p-12 shadow-2xl border border-gold-500/20">
+                <div class="text-center mb-10">
+                    <span class="text-gold-500 font-semibold tracking-widest text-sm uppercase block">TABLE RESERVATION</span>
+                    <h2 class="text-2xl sm:text-4xl font-serif font-bold text-white mt-2">สำรองที่นั่งดินเนอร์ล่วงหน้า</h2>
+                    <p class="text-stone-300 text-sm mt-2">แนะนำให้จองโต๊ะล่วงหน้าอย่างน้อย 1-2 วันเพื่อรับโซนส่วนตัวที่ดีที่สุด</p>
+                </div>
+
+                <!-- Form -->
+                <form id="reservationForm" onsubmit="handleReserve(event)" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Name input -->
+                        <div class="space-y-2">
+                            <label for="name" class="block text-xs uppercase tracking-wider text-stone-300 font-semibold">ชื่อ-นามสกุล ของคุณ</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-gold-500">
+                                    <i class="fa-solid fa-user"></i>
+                                </span>
+                                <input type="text" id="name" required placeholder="คุณรักอาหารไทย" class="w-full bg-forest-900/80 border border-gold-500/20 rounded-xl py-3.5 pl-11 pr-4 text-white placeholder-stone-500 focus:outline-none focus:ring-2 focus:ring-gold-500/50 focus:border-gold-500 transition-all text-sm">
+                            </div>
+                        </div>
+
+                        <!-- Phone input -->
+                        <div class="space-y-2">
+                            <label for="phone" class="block text-xs uppercase tracking-wider text-stone-300 font-semibold">เบอร์โทรศัพท์ติดต่อ</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-gold-500">
+                                    <i class="fa-solid fa-phone"></i>
+                                </span>
+                                <input type="tel" id="phone" required placeholder="089-123-4567" class="w-full bg-forest-900/80 border border-gold-500/20 rounded-xl py-3.5 pl-11 pr-4 text-white placeholder-stone-500 focus:outline-none focus:ring-2 focus:ring-gold-500/50 focus:border-gold-500 transition-all text-sm">
+                            </div>
+                        </div>
+
+                        <!-- Date selection -->
+                        <div class="space-y-2">
+                            <label for="date" class="block text-xs uppercase tracking-wider text-stone-300 font-semibold">วันที่จอง</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-gold-500">
+                                    <i class="fa-solid fa-calendar-days"></i>
+                                </span>
+                                <input type="date" id="date" required class="w-full bg-forest-900/80 border border-gold-500/20 rounded-xl py-3.5 pl-11 pr-4 text-white placeholder-stone-500 focus:outline-none focus:ring-2 focus:ring-gold-500/50 focus:border-gold-500 transition-all text-sm">
+                            </div>
+                        </div>
+
+                        <!-- Guests count selection -->
+                        <div class="space-y-2">
+                            <label for="guests" class="block text-xs uppercase tracking-wider text-stone-300 font-semibold">จำนวนที่นั่ง (ท่าน)</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-gold-500">
+                                    <i class="fa-solid fa-users"></i>
+                                </span>
+                                <select id="guests" required class="w-full bg-forest-900/80 border border-gold-500/20 rounded-xl py-3.5 pl-11 pr-4 text-white focus:outline-none focus:ring-2 focus:ring-gold-500/50 focus:border-gold-500 transition-all text-sm">
+                                    <option value="1">1 ท่าน</option>
+                                    <option value="2" selected>2 ท่าน (คู่รัก)</option>
+                                    <option value="4">3-4 ท่าน (ครอบครัว)</option>
+                                    <option value="6">5-6 ท่าน (กลุ่มคณะ)</option>
+                                    <option value="10">มากกว่า 6 ท่านขึ้นไป</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Signature dish interest selection -->
+                    <div class="space-y-2">
+                        <label class="block text-xs uppercase tracking-wider text-stone-300 font-semibold">เมนูซิกเนเจอร์ที่สนใจเลือกรับล่วงหน้า (ถ้ามี)</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-gold-500/10 bg-forest-900/40 cursor-pointer hover:border-gold-500/30 transition-all">
+                                <input type="checkbox" name="dish-interest" value="แกงมัสมั่นขาแกะออสเตรเลีย" class="accent-gold-500 rounded h-4 w-4">
+                                <span class="text-xs text-stone-300">แกงมัสมั่นขาแกะ</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-gold-500/10 bg-forest-900/40 cursor-pointer hover:border-gold-500/30 transition-all">
+                                <input type="checkbox" name="dish-interest" value="ผัดไทยล็อบสเตอร์ทรัฟเฟิล" class="accent-gold-500 rounded h-4 w-4">
+                                <span class="text-xs text-stone-300">ผัดไทยล็อบสเตอร์</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-gold-500/10 bg-forest-900/40 cursor-pointer hover:border-gold-500/30 transition-all">
+                                <input type="checkbox" name="dish-interest" value="บัวลอยกะทิสดกริลโฮมเมด" class="accent-gold-500 rounded h-4 w-4">
+                                <span class="text-xs text-stone-300">บัวลอยกะทิสดกริล</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Note or special instructions -->
+                    <div class="space-y-2">
+                        <label for="notes" class="block text-xs uppercase tracking-wider text-stone-300 font-semibold">ข้อความเพิ่มเติม / ความต้องการพิเศษ</label>
+                        <textarea id="notes" rows="3" placeholder="ตัวอย่างเช่น: ขอโต๊ะริมหน้าต่าง, ครบรอบวันแต่งงาน, แพ้อาหารทะเล..." class="w-full bg-forest-900/80 border border-gold-500/20 rounded-xl p-4 text-white placeholder-stone-500 focus:outline-none focus:ring-2 focus:ring-gold-500/50 focus:border-gold-500 transition-all text-sm"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-forest-900 font-bold py-4 rounded-xl transition-all duration-300 transform hover:scale-[1.01] shadow-xl shadow-gold-600/15 text-center flex justify-center items-center gap-2">
+                        <i class="fa-solid fa-circle-check"></i> ยืนยันการสำรองที่นั่ง
+                    </button>
+                </form>
+
+                <!-- Success Box (Hidden by default) -->
+                <div id="successBox" class="hidden mt-8 p-6 bg-gold-500/10 border border-gold-500/30 rounded-2xl text-center space-y-4 animate-fade-in">
+                    <div class="w-16 h-16 bg-gold-500 rounded-full flex items-center justify-center mx-auto text-forest-900 text-2xl shadow-lg">
+                        <i class="fa-solid fa-check-double"></i>
+                    </div>
+                    <div class="space-y-1">
+                        <h4 class="font-serif font-bold text-lg text-gold-400">จองโต๊ะของท่านสำเร็จแล้ว!</h4>
+                        <p class="text-stone-300 text-sm">เราได้ส่งข้อมูลบันทึกเข้าสู่ระบบ และเจ้าหน้าที่จะโทรคอนเฟิร์มภายใน 30 นาที</p>
+                    </div>
+                    <div id="bookingSummary" class="text-xs text-stone-400 max-w-sm mx-auto p-4 border border-gold-500/5 bg-forest-900/60 rounded-xl space-y-1">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Section -->
+    <section class="py-24 bg-forest-900 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-gold-500 font-semibold tracking-widest text-sm uppercase">ความประทับใจจากลูกค้า</span>
+                <h2 class="text-2xl sm:text-4xl font-serif font-bold text-white mt-2">เสียงตอบรับจากผู้มาเยือน</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="glass-panel p-8 rounded-2xl relative space-y-4">
+                    <div class="text-gold-400 text-lg">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-stone-300 text-sm leading-relaxed font-light">
+                        "มัสมั่นขาแกะคือดีงามสมราคาระดับพรีเมียมจริงๆ ค่ะ เนื้อแกะไม่สาบเลย นุ่มมาก เครื่องแกงหอมเข้าเนื้อ และจองโต๊ะได้ที่นั่งริมวิวหน้าต่างโรแมนติกมาก"
+                    </p>
+                    <div class="flex items-center gap-4 pt-4 border-t border-gold-500/10">
+                        <div class="w-10 h-10 rounded-full bg-gold-500/20 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=150" alt="Customer avatar" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h5 class="text-sm font-semibold text-stone-200">คุณสุชาดา รัตนวิจิตร</h5>
+                            <p class="text-[10px] text-stone-400">บล็อกเกอร์รีวิวอาหาร</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-panel p-8 rounded-2xl relative space-y-4">
+                    <div class="text-gold-400 text-lg">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-stone-300 text-sm leading-relaxed font-light">
+                        "ผัดไทยล็อบสเตอร์ซอสทรัฟเฟิลเป็นการผสมผสานที่ว้าวมากๆ ครับ รสชาติมะขามอมหวานเปรี้ยวเข้ากับความหอมของทรัฟเฟิลได้อย่างลงตัว พาคุณแม่มาทานชอบมากครับ"
+                    </p>
+                    <div class="flex items-center gap-4 pt-4 border-t border-gold-500/10">
+                        <div class="w-10 h-10 rounded-full bg-gold-500/20 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150" alt="Customer avatar" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h5 class="text-sm font-semibold text-stone-200">คุณเกริกพล อนันตเดช</h5>
+                            <p class="text-[10px] text-stone-400">ลูกค้าประจำ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-panel p-8 rounded-2xl relative space-y-4">
+                    <div class="text-gold-400 text-lg">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-stone-300 text-sm leading-relaxed font-light">
+                        "ขนมหวานบัวลอยกริลนี่อร่อยจนต้องสั่งเบิ้ลเลยค่ะ มีเสน่ห์ความหอมควันเทียนและมะพร้าวอ่อนแบบไทยที่ถูกดีไซน์ให้น่าทานมากขึ้น บริการก็สุภาพระดับโรงแรมห้าดาว"
+                    </p>
+                    <div class="flex items-center gap-4 pt-4 border-t border-gold-500/10">
+                        <div class="w-10 h-10 rounded-full bg-gold-500/20 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150" alt="Customer avatar" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h5 class="text-sm font-semibold text-stone-200">คุณลลิตา ธิติกุล</h5>
+                            <p class="text-[10px] text-stone-400">นักท่องเที่ยวอาหารฟิวชัน</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-forest-900 border-t border-gold-500/10 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-12 text-sm">
+            
+            <!-- Brand Column -->
+            <div class="space-y-4">
+                <span class="text-3xl font-serif font-bold text-gold-500 tracking-widest block">รสรื่น</span>
+                <p class="text-stone-400 leading-relaxed font-light">
+                    นำเสนอความประณีตของศิลปะอาหารไทยร่วมสมัย ด้วยความรื่นรมย์ที่สามารถสัมผัสได้ในทุกคำ
+                </p>
+                <div class="flex space-x-4 text-gold-400 text-lg pt-2">
+                    <a href="#" class="hover:text-gold-300 transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="hover:text-gold-300 transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-gold-300 transition-colors"><i class="fa-brands fa-line"></i></a>
+                    <a href="#" class="hover:text-gold-300 transition-colors"><i class="fa-regular fa-envelope"></i></a>
+                </div>
+            </div>
+
+            <!-- Operating Hours -->
+            <div class="space-y-4">
+                <h4 class="font-serif font-bold text-white text-base">เวลาเปิดทำการ</h4>
+                <ul class="space-y-2 text-stone-400 font-light">
+                    <li>จันทร์ - ศุกร์: 12:00 น. - 22:00 น.</li>
+                    <li>เสาร์ - อาทิตย์: 11:00 น. - 23:00 น.</li>
+                    <li class="text-gold-400">*ช่วงเวลาดินเนอร์ควรสำรองที่นั่งก่อน</li>
+                </ul>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="space-y-4">
+                <h4 class="font-serif font-bold text-white text-base">การติดต่อ</h4>
+                <ul class="space-y-2 text-stone-400 font-light">
+                    <li><i class="fa-solid fa-map-location-dot text-gold-500 mr-2"></i> 123 ซอยสุขุมวิท 49, กรุงเทพมหานคร</li>
+                    <li><i class="fa-solid fa-phone text-gold-500 mr-2"></i> 02-345-6789 หรือ 089-123-4567</li>
+                    <li><i class="fa-solid fa-envelope text-gold-500 mr-2"></i> info@rosruenrestaurant.com</li>
+                </ul>
+            </div>
+
+            <!-- Interactive Newsletter -->
+            <div class="space-y-4">
+                <h4 class="font-serif font-bold text-white text-base">สมัครรับข่าวสาร & สิทธิพิเศษ</h4>
+                <p class="text-stone-400 text-xs font-light">ลงทะเบียนอีเมลเพื่อรับสิทธิ์เครื่องดื่มต้อนรับสุดพิเศษในวันเกิดของคุณ</p>
+                <div class="relative">
+                    <input type="email" placeholder="อีเมลของคุณ..." class="w-full bg-forest-800 border border-gold-500/20 rounded-full py-2.5 px-4 pr-12 text-white focus:outline-none focus:border-gold-500 text-xs">
+                    <button onclick="handleSubscribe()" class="absolute right-1 top-1 bg-gold-500 hover:bg-gold-400 text-forest-900 w-8 h-8 rounded-full flex items-center justify-center transition-all">
+                        <i class="fa-solid fa-paper-plane text-xs"></i>
+                    </button>
+                </div>
+                <p id="subscribeMsg" class="text-xs text-gold-400 font-semibold hidden animate-fade-in"><i class="fa-solid fa-circle-check mr-1"></i> สมัครรับสิทธิ์เรียบร้อย!</p>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-gold-500/5 text-center text-stone-500 text-xs font-light">
+            <p>&copy; 2026 รสรื่น - ROSRUEN Modern Thai Cuisine. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+
+    <!-- MODAL POPUPS FOR MENUS -->
+    <!-- Menu Details Modal -->
+    <div id="menuModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-forest-900/90 backdrop-blur-md hidden transition-opacity duration-300">
+        <div class="glass-panel w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl border border-gold-500/30 transform scale-95 transition-transform duration-300" id="modalContainer">
+            <!-- Modal Header / Hero image of the dish -->
+            <div class="relative h-64 sm:h-80 w-full">
+                <img id="modalImg" src="" alt="Dish Details" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-forest-900 via-forest-900/40 to-black/20"></div>
+                <!-- Close Button -->
+                <button onclick="closeMenuModal()" class="absolute top-4 right-4 bg-forest-900/80 hover:bg-gold-500 hover:text-forest-900 text-gold-400 w-10 h-10 rounded-full flex items-center justify-center transition-all z-20">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+                <div class="absolute bottom-4 left-6 right-6">
+                    <span id="modalCategory" class="text-[10px] uppercase tracking-widest text-gold-400 font-semibold block mb-1">หมวดหมู่</span>
+                    <h3 id="modalTitle" class="text-2xl sm:text-3xl font-serif font-bold text-white">ชื่อเมนูอาหาร</h3>
+                </div>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 sm:p-8 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-6">
+                        <div>
+                            <span class="block text-[10px] text-stone-400 uppercase tracking-widest">ราคา</span>
+                            <span id="modalPrice" class="text-gold-400 font-serif font-bold text-2xl">฿690</span>
+                        </div>
+                        <div class="h-8 w-[1px] bg-gold-500/20"></div>
+                        <div>
+                            <span class="block text-[10px] text-stone-400 uppercase tracking-widest">เวลาจัดเตรียม</span>
+                            <span id="modalTime" class="text-white text-sm font-semibold">25 นาที</span>
+                        </div>
+                    </div>
+                    <a href="#reserve" onclick="closeMenuModal()" class="bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-forest-900 font-bold px-6 py-2.5 rounded-full text-sm transition-all duration-300 transform hover:scale-105">
+                        จองชิมเมนูนี้วันนี้
+                    </a>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="font-serif font-bold text-stone-200 border-b border-gold-500/10 pb-1.5 mb-2">แรงบันดาลใจและเรื่องราวของจานนี้</h4>
+                        <p id="modalStory" class="text-stone-300 text-sm leading-relaxed font-light">
+                            คำอธิบายและสตอรี่อันอบอุ่นของเชฟเกี่ยวกับเมนู...
+                        </p>
+                    </div>
+
+                    <div>
+                        <h4 class="font-serif font-bold text-stone-200 border-b border-gold-500/10 pb-1.5 mb-2">วัตถุดิบและส่วนประกอบสำคัญ</h4>
+                        <div id="modalIngredients" class="grid grid-cols-2 gap-2 text-stone-400 text-xs">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script for Dynamic Interactions -->
+    <script>
+        // Data for the 3 menus
+        const menuDetails = {
+            1: {
+                title: "แกงมัสมั่นขาแกะออสเตรเลีย",
+                category: "อาหารจานหลัก (Signature Curry)",
+                price: "฿690",
+                time: "25 นาที",
+                image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=800",
+                story: "การผสานเอกลักษณ์ราชาแห่งแกงไทยอย่างมัสมั่นกับวัตถุดิบระดับสากล เชฟเลือกใช้ขาแกะจากออสเตรเลียที่ตุ๋นแบบสโลว์คุกกับกะทิสดและเครื่องเทศไทยกว่า 15 ชนิด เคล็ดลับของเราคือการใส่ส้มซ่าคั้นสดลงไปเพื่อตัดเลี่ยน เพิ่มกลิ่นสดชื่นอันน่าทึ่งลงไปในรสแกงที่เข้มข้นละมุนละไม",
+                ingredients: [
+                    "• ขาแกะพรีเมียมนำเข้าจากออสเตรเลีย",
+                    "• พริกแกงมัสมั่นตำมือสูตรเฉพาะ",
+                    "• หัวกะทิคั้นสดและมันฝรั่งหวานอินทรีย์",
+                    "• หอมเจียวกรอบและส้มซ่าคั้นสด",
+                    "• เม็ดมะม่วงหิมพานต์คั่วเนยทอง",
+                    "• ไม้พะยอมและเครื่องเทศหอม"
+                ]
+            },
+            2: {
+                title: "ผัดไทยล็อบสเตอร์ทรัฟเฟิล",
+                category: "อาหารจานหลัก (Modern Fusion)",
+                price: "฿1,250",
+                time: "20 นาที",
+                image: "https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&q=80&w=800",
+                story: "ที่สุดของผัดไทยจานพรีเมียมที่เราได้หลอมรวมอาหารริมทางที่มีชื่อเสียงที่สุดเข้ากับมนตร์เสน่ห์วัตถุดิบฝรั่งเศสอย่างเห็ดทรัฟเฟิลดำ เนื้อบัตเตอร์ล็อบสเตอร์รสหวานกรอบผัดกับเส้นเหนียมนุ่มสไตล์จันทบุรี เติมความหอมแบบดินและไม้สนด้วยทรัฟเฟิลออยล์ชั้นดี ให้คุณได้ลิ้มลองรสเข้มข้นถึงแก่นแท้ผัดไทยในลุคอินเตอร์สุดหรู",
+                ingredients: [
+                    "• ล็อบสเตอร์แคนาดาสดนึ่งสุกกำลังดี",
+                    "• เส้นจันทน์เหนียวนุ่มคัดเกรดพิเศษ",
+                    "• ซอสมะขามสูตรลับเคี่ยวนาน 8 ชั่วโมง",
+                    "• ซอสเห็ดทรัฟเฟิลดำจากเปียตมอนต์",
+                    "• หัวไชโป๊หวานและเต้าหู้ทอดเนยน้ำมัน",
+                    "• ใบกุยช่ายและถั่วลิสงบดคั่วเอง"
+                ]
+            },
+            3: {
+                title: "บัวลอยกะทิสดกริลโฮมเมด",
+                category: "ของหวานระดับเชฟเบเกอรี (Gourmet Dessert)",
+                price: "฿280",
+                time: "15 นาที",
+                image: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&q=80&w=800",
+                story: "เราเปลี่ยนความคุ้นเคยของบัวลอยแป้งธรรมดาๆ ให้กลายเป็นมิติแห่งของหวานสุดประทับใจ แป้งบัวลอยทำจากเผือกและมันม่วงแท้ๆ สอดไส้ด้วยเนื้อมะพร้าวอ่อนที่นำไปกริลบนเตาจนหอมกลิ่นไหม้อ่อนๆ เสิร์ฟพร้อมไอศกรีมกะทิรสเลิศระดับพรีเมียมและโฟมกะทิอุ่นๆ หวานกำลังดี ปิดท้ายดินเนอร์อย่างสมบูรณ์แบบ",
+                ingredients: [
+                    "• แป้งบัวลอยโฮมเมดจากมันม่วงและเผือก",
+                    "• ไส้มะพร้าวอ่อนกริลเตาถ่านหอมหวาน",
+                    "• ไอศกรีมเจลาโต้รสกะทิสดสูตรลับเฉพาะ",
+                    "• ซอสกะทิสดอบควันเทียนแปดชั่วโมง",
+                    "• แป้งคริสปี้กรอบบางเป็นทองม้วนจิ๋ว",
+                    "• ถั่วทองคั่วกรุบกรอบโรยหน้า"
+                ]
+            }
+        };
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when links are clicked
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Sticky Navbar Effect on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2', 'bg-forest-900/95');
+                navbar.classList.remove('py-4', 'bg-forest-900/70');
+            } else {
+                navbar.classList.add('py-4', 'bg-forest-900/70');
+                navbar.classList.remove('py-2', 'bg-forest-900/95');
+            }
+        });
+
+        // Set default date picker to tomorrow
+        window.onload = function() {
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const tomorrowFormatted = tomorrow.toISOString().split('T')[0];
+            document.getElementById('date').value = tomorrowFormatted;
+            document.getElementById('date').min = tomorrowFormatted;
+        };
+
+        // Open Menu Modal Logic
+        function openMenuModal(menuId) {
+            const data = menuDetails[menuId];
+            if (!data) return;
+
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalCategory').textContent = data.category;
+            document.getElementById('modalPrice').textContent = data.price;
+            document.getElementById('modalTime').textContent = data.time;
+            document.getElementById('modalImg').src = data.image;
+            document.getElementById('modalStory').textContent = data.story;
+
+            // Clear and populate ingredients
+            const ingredientsContainer = document.getElementById('modalIngredients');
+            ingredientsContainer.innerHTML = '';
+            data.ingredients.forEach(ingredient => {
+                const item = document.createElement('div');
+                item.className = 'py-1 border-b border-gold-500/5';
+                item.textContent = ingredient;
+                ingredientsContainer.appendChild(item);
+            });
+
+            // Show Modal with Animation
+            const modal = document.getElementById('menuModal');
+            const container = document.getElementById('modalContainer');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.add('opacity-100');
+                container.classList.remove('scale-95');
+                container.classList.add('scale-100');
+            }, 10);
+        }
+
+        // Close Modal Logic
+        function closeMenuModal() {
+            const modal = document.getElementById('menuModal');
+            const container = document.getElementById('modalContainer');
+            
+            modal.classList.remove('opacity-100');
+            container.classList.remove('scale-100');
+            container.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Close modal if clicking outside container
+        window.addEventListener('click', (e) => {
+            const modal = document.getElementById('menuModal');
+            if (e.target === modal) {
+                closeMenuModal();
+            }
+        });
+
+        // Reservation Form Handling
+        function handleReserve(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const date = document.getElementById('date').value;
+            const guests = document.getElementById('guests').options[document.getElementById('guests').selectedIndex].text;
+            const notes = document.getElementById('notes').value || 'ไม่มีข้อกำหนดเพิ่มเติม';
+
+            // Gather checkbox selections
+            const checkedDishes = Array.from(document.querySelectorAll('input[name="dish-interest"]:checked'))
+                                      .map(cb => cb.value);
+            const dishSelectionsText = checkedDishes.length > 0 ? checkedDishes.join(', ') : 'ไม่ได้เลือกจานพิเศษล่วงหน้า';
+
+            // Generate summary
+            const summaryContainer = document.getElementById('bookingSummary');
+            summaryContainer.innerHTML = `
+                <p class="font-bold text-stone-300">ชื่อผู้จอง: <span class="text-gold-400 font-normal">${name}</span></p>
+                <p class="font-bold text-stone-300">เบอร์ติดต่อ: <span class="text-stone-300 font-normal">${phone}</span></p>
+                <p class="font-bold text-stone-300">วันที่: <span class="text-stone-300 font-normal">${date}</span> | จำนวน: <span class="text-stone-300 font-normal">${guests}</span></p>
+                <p class="font-bold text-stone-300">เมนูที่เลือก: <span class="text-gold-400 font-normal">${dishSelectionsText}</span></p>
+                <p class="font-bold text-stone-300">โน้ตพิเศษ: <span class="text-stone-400 font-normal italic">"${notes}"</span></p>
+            `;
+
+            // Hide Form & Show Success Box
+            document.getElementById('reservationForm').classList.add('hidden');
+            document.getElementById('successBox').classList.remove('hidden');
+
+            // Scroll to success box smoothly
+            document.getElementById('successBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Newsletter Subscription Handler
+        function handleSubscribe() {
+            const emailInput = document.querySelector('input[type="email"]');
+            if (emailInput && emailInput.value.trim() !== "") {
+                const msg = document.getElementById('subscribeMsg');
+                msg.classList.remove('hidden');
+                emailInput.value = "";
+                setTimeout(() => {
+                    msg.classList.add('hidden');
+                }, 5000);
+            }
+        }
+    </script>
+</body>
+</html>
